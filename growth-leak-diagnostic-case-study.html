@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>From Diagnostic Framework to Production AI Application</title>
+<meta name="description" content="Product development, systems integration and operational risk management">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&family=Montagu+Slab:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="master.css">
+<script src="footer.js" defer></script>
+</head>
+<body>
+<nav class="bar" id="bar" aria-label="Current section">
+  <div class="bar-in wrap"><span class="bn" id="bn">ES</span><span class="bp" id="bp"></span><span class="bs" id="bs"></span><a class="bb" href="#top">Back to top</a></div>
+</nav>
+<div class="wrap" id="top">
+  <header class="top">
+    <a href="index.html">dvoorhees.com</a>
+    <nav aria-label="Main">
+      <a href="index.html#work" aria-current="location">work</a>
+      <a href="about.html">about</a>
+      <a href="about.html#contact">contact</a>
+    </nav>
+  </header>
+  <section class="hero">
+    <h1>From Diagnostic Framework to Production AI Application</h1>
+    <p class="lede">Product development, systems integration and operational risk management</p>
+    <p class="summary"><strong>Danielle Voorhees, PMP®, Certified ScrumMaster®</strong><br />
+<strong>Project:</strong> The Decision Loop — Growth Leak Diagnostic<br />
+<strong>Role:</strong> Technical project management, solutions architecture and software engineering<br />
+<strong>Project documentation:</strong> July–August 2026; case study prepared December 2026</p>
+    <p class="cap"><span class="d">Scroll sideways to see every section, and select one to jump to it.</span><span class="m">Swipe to browse the sections, then tap one to jump to it.</span></p>
+    <nav class="rail" id="rail" aria-label="Case study sections"><div class="rp"><div class="rl">Sections</div><div class="rd section-links"><a href="#s0"><span class="rn">ES</span>Executive summary</a><a href="#s1"><span class="rn">01</span>Business problem and product objectives</a><a href="#s2"><span class="rn">02</span>Requirements and technical constraints</a><a href="#s3"><span class="rn">03</span>Solution architecture and alternatives considered</a><a href="#s4"><span class="rn">04</span>AI model evaluation and economic feasibility</a><a href="#s5"><span class="rn">05</span>Application development and CRM integration</a><a href="#s6"><span class="rn">06</span>Production incident and risk mitigation</a><a href="#s7"><span class="rn">07</span>Testing, monitoring and operational management</a><a href="#s8"><span class="rn">08</span>Results, trade-offs and lessons learned</a><a href="#s9"><span class="rn">C</span>Conclusion</a><a href="#s10"><span class="rn">R</span>Project references</a></div></div></nav>
+  </section>
+  <main id="phases">
+<section class="phase" id="s0" data-n="ES" data-short="Executive summary" aria-labelledby="h0"><div class="pt"><p class="pn" aria-hidden="true">ES</p><h2 id="h0">Executive summary</h2></div><div class="body"><p>The Growth Leak Diagnostic is an AI-powered application that helps businesses understand how they use website analytics to make decisions. It grew out of an existing analytical framework that was difficult for readers to apply to their own circumstances. The project transformed that framework into a guided conversation, using a large language model (LLM) to interpret user responses, identify a decision-making pattern and recommend a more useful measure of business performance.</p>
+<p>The application was deployed on The Decision Loop's existing PHP hosting and integrated with its marketing automation platform, MailerLite. This avoided the need to maintain a separate application server, database or commercial chat platform. An evaluation of two AI providers led to a change in models that reduced the historical cost of a conversation from approximately $0.40–$0.60 to $0.02–$0.04. A separate change to response delivery reduced the initial wait for visible text from approximately 15–25 seconds to under one second.</p>
+<p>An incident involving excessive requests to a paid API subsequently exposed the need for stronger application-level consumption controls. The response included a global request ceiling, session-level limits, request validation, endpoint-specific rate limiting and a usage dashboard.</p></div></section>
+<section class="phase" id="s1" data-n="01" data-short="Business problem and product objectives" aria-labelledby="h1"><div class="pt"><p class="pn" aria-hidden="true">01</p><h2 id="h1">Business problem and product objectives</h2></div><div class="body"><p>The Decision Loop developed an analytical framework to help businesses recognize five recurring patterns in how they interpret website analytics and use those interpretations to make decisions. Each pattern was associated with a more appropriate metric or approach to measurement.</p>
+<p>The original format required readers to perform much of the analysis themselves. They had to recognize their own decision-making habits, identify the relevant pattern and apply the recommended measure to an actual business decision. Although the framework was useful, this created a considerable burden on the reader. Few completed the exercise.</p>
+<p>The opportunity was to change the delivery mechanism rather than redesign the framework. An interactive application could collect the relevant information through a structured conversation, interpret it in the context of the business and guide the visitor through a personalized diagnosis.</p>
+<p>The project had four primary business objectives:</p>
+<ul>
+<li>Make an existing analytical methodology more accessible and easier to apply.</li>
+<li>Provide a personalized result based on the visitor's business and decisions, rather than generic advice.</li>
+<li>Connect the outcome to an existing marketing automation system, allowing subsequent communication to reflect the diagnosis.</li>
+<li>Establish a financially and operationally viable application that could run within the existing technology environment.</li>
+</ul>
+<p>The LLM was a means of delivering the diagnostic, not the product objective itself. This distinction shaped both the technical requirements and the evaluation of alternative models.</p></div></section>
+<section class="phase" id="s2" data-n="02" data-short="Requirements and technical constraints" aria-labelledby="h2"><div class="pt"><p class="pn" aria-hidden="true">02</p><h2 id="h2">Requirements and technical constraints</h2></div><div class="body"><p>The application needed to carry out a predefined analytical process while allowing visitors to answer questions in their own words. It also needed to operate as part of an existing website and marketing system.</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Requirement</th>
+<th>Design implication</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Structured diagnostic conversation</td>
+<td>The model must follow a defined sequence of questions and diagnostic stages rather than engage in unrestricted conversation.</td>
+</tr>
+<tr>
+<td>Context-sensitive guidance</td>
+<td>The system must interpret responses in the context of the visitor's business model and recommend relevant measures.</td>
+</tr>
+<tr>
+<td>Responsive interaction</td>
+<td>Visitors should begin receiving feedback promptly, even when the complete response takes longer to generate.</td>
+</tr>
+<tr>
+<td>Controlled access</td>
+<td>Access should be available following signup without requiring a separate user account or database.</td>
+</tr>
+<tr>
+<td>Credential protection</td>
+<td>AI provider credentials and proprietary diagnostic instructions must remain on the server.</td>
+</tr>
+<tr>
+<td>CRM integration</td>
+<td>The diagnostic outcome must be translated into an actionable subscriber classification.</td>
+</tr>
+<tr>
+<td>Infrastructure compatibility</td>
+<td>The application should operate on existing PHP hosting without additional application infrastructure.</td>
+</tr>
+<tr>
+<td>Sustainable operating cost</td>
+<td>The variable cost of AI usage must be proportionate to the business purpose of the application.</td>
+</tr>
+</tbody>
+</table></div>
+<p>The delivered diagnostic asks seven questions and guides visitors through a sequence of analytical stages. Its instructions incorporate a lookup structure covering approximately 25 business-model types and a classification scheme used by the downstream integration.</p></div></section>
+<section class="phase" id="s3" data-n="03" data-short="Solution architecture and alternatives considered" aria-labelledby="h3"><div class="pt"><p class="pn" aria-hidden="true">03</p><h2 id="h3">Solution architecture and alternatives considered</h2></div><div class="body"><details id="s3-1" open><summary><span class="dn"><span class="sn">3.1</span>Hosting and application architecture</span><span class="ic" aria-hidden="true"></span></summary><div class="db"><p>Three approaches were considered for introducing AI chat into the existing website.</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Alternative</th>
+<th>Advantages</th>
+<th>Considerations</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Third-party chat platform</td>
+<td>Existing chat interface and managed service infrastructure.</td>
+<td>Less direct control over conversation handling and a new service dependency.</td>
+</tr>
+<tr>
+<td>Separate Node.js or Python application</td>
+<td>Greater flexibility to introduce additional application services and frameworks.</td>
+<td>Additional hosting, deployment and operational responsibilities for this project.</td>
+</tr>
+<tr>
+<td>Application integrated into existing PHP hosting</td>
+<td>Retains control of the interface and integration logic while using existing infrastructure.</td>
+<td>Requires implementing access control, streaming, integration logic and operational safeguards within the application.</td>
+</tr>
+</tbody>
+</table></div>
+<p>The PHP option was selected because the requirements did not justify establishing and maintaining an additional application environment. The architecture uses PHP 8+, JavaScript, Bootstrap, server-sent events (SSE), the OpenAI API and the MailerLite API. No dedicated database was introduced.</p></div></details><details id="s3-2"><summary><span class="dn"><span class="sn">3.2</span>Application and data flow</span><span class="ic" aria-hidden="true"></span></summary><div class="db"><div class="arch compact-diagram" role="img" aria-label="Website signup leads to a signed, time-limited access token and then the chat interface. The PHP API proxy, with usage and access controls, exchanges requests with the LLM provider and streams responses to the chat interface. The diagnostic outcome goes to the CRM integration endpoint, then MailerLite subscriber classification, then relevant automated follow-up."><div class="ar"><div><div class="fb">Website signup</div></div><div class="fx"></div><div></div></div><div class="ar"><div class="fx"><b>&#8595;</b></div><div class="fx"></div><div></div></div><div class="ar"><div><div class="fb">Signed, time-limited access token</div></div><div class="fx"></div><div></div></div><div class="ar"><div class="fx"><b>&#8595;</b></div><div class="fx"></div><div></div></div><div class="ar"><div><div class="fb">Chat interface</div></div><div class="fx"><b>&#8592;</b><small>streamed response</small></div><div><div class="fb">PHP API proxy<small>usage and access controls</small></div></div></div><div class="ar"><div class="fx"><b>&#8595;</b></div><div class="fx"></div><div class="fx"><b>&#8597;</b></div></div><div class="ar"><div><div class="fb">Diagnostic outcome</div></div><div class="fx"></div><div><div class="fb">LLM provider</div></div></div><div class="ar"><div class="fx"><b>&#8595;</b></div><div class="fx"></div><div></div></div><div class="ar"><div><div class="fb">CRM integration endpoint</div></div><div class="fx"></div><div></div></div><div class="ar"><div class="fx"><b>&#8595;</b></div><div class="fx"></div><div></div></div><div class="ar"><div><div class="fb">MailerLite subscriber classification</div></div><div class="fx"></div><div></div></div><div class="ar"><div class="fx"><b>&#8595;</b></div><div class="fx"></div><div></div></div><div class="ar"><div><div class="fb">Relevant automated follow-up</div></div><div class="fx"></div><div></div></div></div><p>The PHP proxy handles provider authentication and adds the diagnostic instructions to model requests. This isolates the provider-specific integration from the presentation layer and protects credentials from exposure in browser-side code.</p></div></details><details id="s3-3"><summary><span class="dn"><span class="sn">3.3</span>Access control without a user database</span><span class="ic" aria-hidden="true"></span></summary><div class="db"><p>Following signup, the application issues a time-limited token signed with HMAC-SHA256. The server verifies the signature and token age before granting access. This approach avoids maintaining user accounts and a database of active sessions solely for the diagnostic.</p>
+<p>The trade-off is that a valid token cannot be individually revoked before expiration under the original stateless design. A shared link can also confer access during its validity period. The one-hour lifetime was considered proportionate for a low-stakes diagnostic application. A system handling sensitive records or authenticated customer activity would warrant stronger identity, session and revocation controls.</p>
+<p>A signed token also protects integrity, not confidentiality. Since the token contains encoded information, its handling in URLs and logs merits consideration in any more sensitive implementation.</p></div></details></div></section>
+<section class="phase" id="s4" data-n="04" data-short="AI model evaluation and economic feasibility" aria-labelledby="h4"><div class="pt"><p class="pn" aria-hidden="true">04</p><h2 id="h4">AI model evaluation and economic feasibility</h2></div><div class="body"><details id="s4-1" open><summary><span class="dn"><span class="sn">4.1</span>The initial model selection</span><span class="ic" aria-hidden="true"></span></summary><div class="db"><p>The first implementation used Claude Sonnet. It performed well on the structured conversation, including business-model interpretation, the prescribed sequence of stages and the output needed for CRM classification.</p>
+<p>The challenge was unit economics. The diagnostic required a substantial instruction set and repeated model interactions. At the time of development, the resulting conversation cost was approximately $0.40–$0.60. That level of recurring cost was difficult to justify for a diagnostic intended to support engagement and lead development.</p></div></details><details id="s4-2"><summary><span class="dn"><span class="sn">4.2</span>Comparative model evaluation</span><span class="ic" aria-hidden="true"></span></summary><div class="db"><p>Claude Sonnet and GPT-4o mini were evaluated against the same prompts over approximately one week. Conversation transcripts were reviewed for:</p>
+<ul>
+<li>Adherence to the diagnostic sequence.</li>
+<li>Correct use of the business-model lookup structure, including less common cases.</li>
+<li>Consistency of the classification output required by the CRM integration.</li>
+<li>Suitability of the resulting guidance for the intended diagnostic task.</li>
+</ul>
+<p>The comparison did not identify a quality difference sufficient to justify the higher operating cost of Claude for this particular structured use case. GPT-4o mini was selected for production.</p>
+<p>This was a qualitative, task-specific evaluation, not a general model benchmark or proof that the models were interchangeable for more open-ended analytical work.</p></div></details><details id="s4-3"><summary><span class="dn"><span class="sn">4.3</span>Cost and benefits decision</span><span class="ic" aria-hidden="true"></span></summary><div class="db"><div class="tw"><table>
+<thead>
+<tr>
+<th>Metric</th>
+<th class="align-right">Initial implementation</th>
+<th class="align-right">Revised implementation</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>AI model</td>
+<td class="align-right">Claude Sonnet</td>
+<td class="align-right">GPT-4o mini</td>
+</tr>
+<tr>
+<td>Historical cost per conversation</td>
+<td class="align-right">$0.40–$0.60</td>
+<td class="align-right">$0.02–$0.04</td>
+</tr>
+<tr>
+<td>Illustrative model cost for 1,000 conversations</td>
+<td class="align-right">$400–$600</td>
+<td class="align-right">$20–$40</td>
+</tr>
+</tbody>
+</table></div>
+<p>At the midpoint of the documented cost ranges, the reduction was approximately 94%, or $470 per 1,000 conversations. The volume scenario illustrates the effect of unit costs; it does not represent actual traffic or realized aggregate savings. The figures reflect the models and pricing at the time of development, not current provider rates.</p>
+<p>This change addressed both benefits realization and cost risk. Lower unit costs improved the economic feasibility of making the diagnostic available to more visitors without requiring an equivalent increase in expected financial return per user.</p></div></details><details id="s4-4"><summary><span class="dn"><span class="sn">4.4</span>Reversibility and change impact</span><span class="ic" aria-hidden="true"></span></summary><div class="db"><p>The provider integration had been isolated behind the PHP proxy. The repository describes the model substitution as concentrated in one PHP integration file rather than a redevelopment of the application. The change involved provider authentication, request configuration and streaming response parsing; the latter also required an adjustment to the browser-side parser.</p>
+<p>The user-facing chat interface and underlying diagnostic methodology remained unchanged. The technical write-up reports that the switch took approximately two hours.</p></div></details></div></section>
+<section class="phase" id="s5" data-n="05" data-short="Application development and CRM integration" aria-labelledby="h5"><div class="pt"><p class="pn" aria-hidden="true">05</p><h2 id="h5">Application development and CRM integration</h2></div><div class="body"><details id="s5-1" open><summary><span class="dn"><span class="sn">5.1</span>Improving the user experience</span><span class="ic" aria-hidden="true"></span></summary><div class="db"><p>The first version waited until the model had finished generating a complete response before displaying it. Depending on the response, visitors could wait approximately 15–25 seconds without seeing useful feedback. Some abandoned the interaction during that wait.</p>
+<p>The application was changed to use server-sent events, allowing response content to reach the browser as it became available. Initial visible feedback appeared in under one second rather than after the full response was complete.</p>
+<p>SSE was selected instead of introducing a bidirectional WebSocket infrastructure because the feedback needed to flow from the server to the browser while the model generated its answer. The existing HTTP and PHP environment was sufficient for that pattern.</p>
+<p>Streaming improved perceived responsiveness, not necessarily the time required to generate an entire answer. It also introduced a deployment dependency: web servers, proxies and content delivery networks must not buffer the response in a way that defeats incremental delivery.</p>
+<p>The diagnostic itself was also revised. Instead of presenting the full analysis in one block, the conversation was organized into six interactive diagnostic stages. This was reported to improve completion, although the project documentation does not provide engagement figures for that change.</p></div></details><details id="s5-2"><summary><span class="dn"><span class="sn">5.2</span>Transforming an AI response into business data</span><span class="ic" aria-hidden="true"></span></summary><div class="db"><p>The integration did more than display natural-language output. It converted a diagnostic conclusion into structured business data that could be used by an existing system.</p>
+<p>The model was instructed to include a machine-readable classification corresponding to one of the five diagnostic patterns. The application recognized that classification, excluded it from the visible conversation, and submitted it to a dedicated integration endpoint. The endpoint mapped the classification to the appropriate MailerLite subscriber group, which determined the follow-up sequence.</p>
+<p>The resulting data flow connected three distinct responsibilities:</p>
+<ol>
+<li><strong>Collection:</strong> obtain the visitor's responses and business context.</li>
+<li><strong>Interpretation and classification:</strong> use the diagnostic framework to identify an appropriate outcome and represent it in a consistent format.</li>
+<li><strong>Activation:</strong> transfer that outcome to the CRM so that the relevant automated communication can follow.</li>
+</ol>
+<p>This is an application of the same integration principles used in analytics instrumentation and server-side tracking: a user interaction generates a meaningful signal, the signal is transformed into a defined data structure, and a downstream system uses it to trigger an action.</p>
+<p>The classification mechanism was also a dependency in model evaluation. A model that produced persuasive text but failed to generate a reliable classification could impair downstream automation.</p></div></details><details id="s5-3"><summary><span class="dn"><span class="sn">5.3</span>Integration reliability</span><span class="ic" aria-hidden="true"></span></summary><div class="db"><p>The original implementation used an asynchronous browser-initiated request to trigger the CRM action. This kept the follow-up integration from delaying the conversation, but the documented design did not guarantee delivery or retry failed tagging requests.</p>
+<p>For a noncritical marketing follow-up, this was an acknowledged trade-off. A workflow that triggers a payment, customer support handoff or other consequential business action would require stronger delivery guarantees, error tracking and reconciliation.</p></div></details></div></section>
+<section class="phase" id="s6" data-n="06" data-short="Production incident and risk mitigation" aria-labelledby="h6"><div class="pt"><p class="pn" aria-hidden="true">06</p><h2 id="h6">Production incident and risk mitigation</h2></div><div class="body"><details id="s6-1" open><summary><span class="dn"><span class="sn">6.1</span>Incident and exposure</span><span class="ic" aria-hidden="true"></span></summary><div class="db"><p>An earlier implementation of the paid API endpoint received sufficient unauthorized automated traffic to consume the equivalent of a full day of OpenAI credits. The requests bypassed the intended website signup process and reached the endpoint directly.</p>
+<p>The incident exposed a distinction between controlling access to an application interface and protecting the paid services behind it. An endpoint that generates usage-based costs can be a financial target even when the application's intended user base is small.</p>
+<p>The exact incident date, number of requests and monetary loss are not documented in the public project materials. The subsequent hardening work is recorded in two rounds dated August 2, 2026.</p></div></details><details id="s6-2"><summary><span class="dn"><span class="sn">6.2</span>Corrective and preventive controls</span><span class="ic" aria-hidden="true"></span></summary><div class="db"><p>The response addressed the underlying exposure rather than relying on the identification or blocking of one source of traffic.</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Risk or failure mode</th>
+<th>Implemented control</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>High total request volume, including distributed traffic</td>
+<td>Global daily circuit breaker limiting requests to the AI provider through the application.</td>
+</tr>
+<tr>
+<td>Excessive reuse of a valid access token</td>
+<td>Per-token consumption ledger and usage ceiling.</td>
+</tr>
+<tr>
+<td>Requests arriving outside the intended browser context</td>
+<td>Origin and Referer validation with a configured allowlist and scoped CORS.</td>
+</tr>
+<tr>
+<td>Concentrated traffic to public endpoints</td>
+<td>Endpoint-specific IP rate limiting.</td>
+</tr>
+<tr>
+<td>Excessively large or malformed requests</td>
+<td>Request-size, format and message validation.</td>
+</tr>
+<tr>
+<td>AI provider errors interrupting the streaming interface</td>
+<td>Status-aware error handling and server-side logging, with controlled error responses to visitors.</td>
+</tr>
+<tr>
+<td>Limited visibility into abnormal activity</td>
+<td>Restricted operational dashboard displaying current consumption against the configured thresholds.</td>
+</tr>
+</tbody>
+</table></div>
+<p>The controls are implemented in shared security helpers and the relevant endpoints. Usage counters are stored in local files and protected by file locking to coordinate concurrent requests without introducing a database.</p>
+<p>The daily ceiling provides a limit on aggregate requests routed through this application, irrespective of how many individual sources generate traffic. It is not an absolute dollar-denominated spending guarantee: request costs can vary, and traffic using a compromised provider key directly would not pass through these controls. Origin checks likewise provide an additional filter, not a substitute for authentication.</p>
+<p>The hardening work included checking repository history for exposed credentials; none were reported in that review. That finding is not equivalent to proof that credentials could never have been exposed through other channels.</p></div></details></div></section>
+<section class="phase" id="s7" data-n="07" data-short="Testing, monitoring and operational management" aria-labelledby="h7"><div class="pt"><p class="pn" aria-hidden="true">07</p><h2 id="h7">Testing, monitoring and operational management</h2></div><div class="body"><details id="s7-1" open><summary><span class="dn"><span class="sn">7.1</span>Testing and verification</span><span class="ic" aria-hidden="true"></span></summary><div class="db"><p>The project included a documented method of generating test access tokens without repeating production signup and triggering its associated subscriber and notification workflows.</p>
+<p>This separated application testing from the normal acquisition process. CRM end-to-end testing still requires an appropriate test subscriber because the tagging endpoint makes an actual request to MailerLite.</p>
+<p>The project documentation provides evidence of several verification activities and identifies where further assurance would be useful.</p>
+<div class="tw"><table>
+<thead>
+<tr>
+<th>Verification area</th>
+<th>Documented evidence or approach</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Model suitability</td>
+<td>One-week comparative transcript review against the same prompts.</td>
+</tr>
+<tr>
+<td>Response latency</td>
+<td>Observed before-and-after difference in time to initial visible output.</td>
+</tr>
+<tr>
+<td>Access control</td>
+<td>Signed token validation and documented generation of test tokens; expired or altered tokens are intended to be rejected.</td>
+</tr>
+<tr>
+<td>CRM integration</td>
+<td>Documented test procedure using a subscriber in the CRM account.</td>
+</tr>
+<tr>
+<td>Operational safeguards</td>
+<td>Implemented counters, thresholds, shared security helpers and an administrative dashboard.</td>
+</tr>
+</tbody>
+</table></div>
+<p>The public artifacts do not include a formal test execution report, quantified model accuracy, independent penetration test or sustained load-test results. The table distinguishes the available implementation and testing evidence from independently verified assurance.</p></div></details><details id="s7-2"><summary><span class="dn"><span class="sn">7.2</span>Usage monitoring and ongoing control</span><span class="ic" aria-hidden="true"></span></summary><div class="db"><p>The operational dashboard provides visibility into aggregate daily requests, the sessions approaching their usage ceilings and recent access-validation activity. Sessions appear through anonymized identifiers rather than raw access tokens or email addresses.</p>
+<p>The dashboard consumes the same counter records used by the application controls, and the threshold values are centralized in the security configuration. This reduces the likelihood that the displayed limit differs from the one being enforced.</p>
+<p>Provider-reported usage can additionally be reconciled against the application's own counters. A material unexplained difference, after accounting for time periods, other authorized use and measurement differences, may indicate requests that did not pass through the application. This creates a useful investigation path for distinguishing excessive application traffic from potential credential misuse.</p></div></details></div></section>
+<section class="phase" id="s8" data-n="08" data-short="Results, trade-offs and lessons learned" aria-labelledby="h8"><div class="pt"><p class="pn" aria-hidden="true">08</p><h2 id="h8">Results, trade-offs and lessons learned</h2></div><div class="body"><details id="s8-1" open><summary><span class="dn"><span class="sn">8.1</span>Project outcomes</span><span class="ic" aria-hidden="true"></span></summary><div class="db"><div class="tw"><table>
+<thead>
+<tr>
+<th>Outcome</th>
+<th>Result</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Production application</td>
+<td>Interactive diagnostic deployed on The Decision Loop website, as documented by its developer.</td>
+</tr>
+<tr>
+<td>Infrastructure efficiency</td>
+<td>Uses existing PHP hosting without a dedicated application server, database or standalone chat-platform subscription.</td>
+</tr>
+<tr>
+<td>Model economics</td>
+<td>Historical cost per conversation reduced by approximately 94% at the midpoint of the recorded ranges.</td>
+</tr>
+<tr>
+<td>User experience</td>
+<td>Initial response wait reduced from approximately 15–25 seconds to under one second.</td>
+</tr>
+<tr>
+<td>Business systems integration</td>
+<td>Diagnostic outcomes connected to subscriber segmentation and follow-up automation in MailerLite.</td>
+</tr>
+<tr>
+<td>Change flexibility</td>
+<td>Provider integration isolated, allowing model substitution without redesigning the chat interface.</td>
+</tr>
+<tr>
+<td>Operational risk control</td>
+<td>Application-level request limits, validation, error handling and usage monitoring introduced following the incident.</td>
+</tr>
+<tr>
+<td>Reusability</td>
+<td>Infrastructure, configuration examples and testing guidance published as a public reference implementation.</td>
+</tr>
+</tbody>
+</table></div></div></details><details id="s8-2"><summary><span class="dn"><span class="sn">8.2</span>Lessons learned</span><span class="ic" aria-hidden="true"></span></summary><div class="db"><p><strong>Model evaluation should reflect the application's actual requirements.</strong> The most capable or expensive model is not necessarily the best choice for a tightly structured workflow. Evaluating the output against the product's intended function and downstream data requirements made it possible to choose a more economically sustainable model.</p>
+<p><strong>Architectural simplicity can create business value.</strong> Using existing infrastructure reduced the number of systems to maintain. Isolating provider-specific logic also preserved flexibility as costs and model capabilities changed. The value of that simplicity depended on understanding its limitations, rather than treating the absence of a database or additional server as an objective in itself.</p>
+<p><strong>Usage-based services introduce a distinct operational risk.</strong> Controlling requests through the intended user journey is insufficient on its own. Consumption limits, observable usage and a means of reconciling provider activity should be considered at the design stage wherever external API calls generate variable costs.</p>
+<p><strong>AI applications need explicit data contracts.</strong> Defining a structured outcome made the model's response useful to an existing business system. That boundary also provided a concrete criterion for comparing providers and a place to consider integration failure and recovery.</p>
+<p><strong>Reliability requirements must match business consequences.</strong> Short-lived access tokens, local usage counters and noncritical asynchronous CRM tagging were proportionate to this diagnostic's requirements, with acknowledged limitations. A higher-stakes or distributed application would call for stronger identity controls, shared durable state, reliable delivery mechanisms and more extensive verification.</p></div></details></div></section>
+<section class="phase" id="s9" data-n="C" data-short="Conclusion" aria-labelledby="h9"><div class="pt"><p class="pn" aria-hidden="true">C</p><h2 id="h9">Conclusion</h2></div><div class="body"><p>The Growth Leak Diagnostic demonstrates how an existing business methodology can become a production AI application without unnecessary infrastructure or a new platform dependency. The work encompassed product definition, technical architecture, implementation, model evaluation, systems integration and operational risk management.</p>
+<p>Its most consequential decisions were economic and operational as much as technical: selecting a model that met the requirements at a sustainable cost, preserving the ability to change providers, improving the interaction experience and responding to a real production incident with ongoing controls.</p></div></section>
+<section class="phase" id="s10" data-n="R" data-short="Project references" aria-labelledby="h10"><div class="pt"><p class="pn" aria-hidden="true">R</p><h2 id="h10">Project references</h2></div><div class="body"><ul>
+<li>The Decision Loop — Growth Leak Diagnostic — production application identified in the original project documentation.</li>
+<li><a target="_blank" rel="noopener noreferrer" href="https://github.com/d-voorhees/streaming-ai-chat-php">Streaming AI Chat: PHP reference implementation</a> — architecture, configuration, model cost history and operational controls.</li>
+<li><a target="_blank" rel="noopener noreferrer" href="https://dvoorhees.com/2026/07/12/how-i-built-a-streaming-ai-chat-tool-in-php-without-node-or-a-database/">How I Built a Streaming AI Chat Tool in PHP Without Node or a Database</a> — development history, product rationale and model comparison, July 12, 2026.</li>
+<li><a target="_blank" rel="noopener noreferrer" href="https://github.com/d-voorhees/streaming-ai-chat-php/blob/main/CHANGELOG.md">Project changelog</a> — two rounds of security hardening, August 2, 2026.</li>
+<li><a target="_blank" rel="noopener noreferrer" href="https://github.com/d-voorhees/streaming-ai-chat-php/blob/main/diagnostic-chat-testing.md">Testing documentation</a> — test access and CRM integration guidance.</li>
+<li><a target="_blank" rel="noopener noreferrer" href="https://github.com/d-voorhees/streaming-ai-chat-php/blob/main/diagnostic-security.php">Shared security helpers</a> — counter and rate-limit implementation.</li>
+<li>Voorhees, D. (December 2026). <em>AI chat integration: Cost, risk and trade-offs in a production LLM tool.</em> Portfolio presentation.</li>
+</ul>
+</div></section>
+</main>
+  <section class="note">
+    <h2>About this case study</h2>
+    <p>The historical outcomes and development observations are based on the project owner's documentation. This case study does not claim independently audited security, verified conversion uplift or savings beyond the documented unit-cost comparison.</p>
+  </section>
+  <nav class="case-links" aria-label="Case studies">
+    <a href="retail-technology-case-study.html"><span>← Previous case study</span>Retail Modernization</a>
+    <a href="markdownbound-case-study.html"><span>Next case study →</span>MarkdownBound</a>
+  </nav>
+  <footer>
+    <span>© <span class="copyright-year">2026</span> Danielle Voorhees, PMP.</span>
+    <nav aria-label="Social and email">
+      <a href="https://github.com/d-voorhees">GitHub</a>
+      <a href="mailto:d@dvoorhees.com">Email</a>
+    </nav>
+  </footer>
+</div>
+<script>
+function openFromHash(){var el=document.getElementById(location.hash.slice(1));if(el&&el.tagName==="DETAILS")el.open=true}
+window.addEventListener("hashchange",openFromHash);openFromHash();
+var bar=document.getElementById("bar"),rail=document.getElementById("rail"),secs=[].slice.call(document.querySelectorAll(".phase"));
+document.getElementById("bs").innerHTML=secs.map(function(s,i){return '<a href="#s'+i+'" aria-label="Go to '+s.dataset.short+'"></a>'}).join("");
+var dots=[].slice.call(document.querySelectorAll("#bs a")),ticking=false,last=-1;
+function update(){ticking=false;bar.classList.toggle("show",rail.getBoundingClientRect().bottom<0);var cur=0;secs.forEach(function(s,i){if(s.getBoundingClientRect().top<=140)cur=i});
+if(cur!==last){last=cur;document.getElementById("bn").textContent=secs[cur].dataset.n;document.getElementById("bp").textContent=secs[cur].dataset.short;dots.forEach(function(d,i){d.classList.toggle("on",i===cur)})}}
+window.addEventListener("scroll",function(){if(!ticking){ticking=true;requestAnimationFrame(update)}},{passive:true});
+window.addEventListener("resize",update);update();
+</script>
+</body>
+</html>

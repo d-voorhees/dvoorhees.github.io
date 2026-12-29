@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>MarkdownBound: twelve documents, five phases</title>
+<meta name="claude:search" content="A portfolio page presenting the MarkdownBound macOS notebook application through twelve project management documents, grouped into five phases from initiating to closing. Visitors scan a phase rail across the top and open each document, such as the Business Case, Risk Register or Project Closure Readiness Assessment, to read what it covers. Editorial layout with a muted periwinkle and navy palette. Also known as a project management case study.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&family=Montagu+Slab:wght@400;500&display=swap">
+<link rel="stylesheet" href="master.css">
+<script src="footer.js" defer></script>
+</head>
+<body>
+<nav class="bar" id="bar" aria-label="Current phase">
+  <div class="bar-in wrap">
+    <span class="bn" id="bn">1</span>
+    <span class="bp" id="bp"></span>
+    <span class="bs" id="bs"></span>
+    <a class="bb" href="#top">Back to top</a>
+  </div>
+</nav>
+<div class="wrap">
+  <header class="top">
+    <a href="index.html">dvoorhees.com</a>
+    <nav aria-label="Main">
+      <a href="index.html#work" aria-current="location">work</a>
+      <a href="about.html">about</a>
+      <a href="about.html#contact">contact</a>
+    </nav>
+  </header>
+
+  <section class="hero">
+    <h1 id="title"></h1>
+    <p class="lede" id="tagline"></p>
+    <p class="summary" id="summary"></p>
+    <p class="cta"><a class="ext" href="https://markdownbound.com/" target="_blank" rel="noopener noreferrer"><span class="ext-t">Visit the MarkdownBound website</span><span class="ext-a" aria-hidden="true">&#8599;</span></a></p>
+    <p class="cap"><span class="d">Scroll sideways to see every phase, and select a document to jump to it.</span><span class="m">Swipe to browse the phases, then tap a document to jump to it.</span></p>
+    <nav class="rail" id="rail" aria-label="The twelve documents grouped by phase"></nav>
+  </section>
+
+  <main id="phases"></main>
+
+  <section class="note">
+    <h2>How to read this set</h2>
+    <p>These twelve documents form the minimum set that covers all five project phases. Together they hold what a team needs to plan, execute, monitor, and close a project. Other documents can add value, and these twelve give a project a complete record from authorization to retrospective.</p>
+  </section>
+
+  <footer>
+    <span>© <span class="copyright-year">2026</span> Danielle Voorhees, PMP.</span>
+    <nav aria-label="Social and email">
+      <a href="https://github.com/d-voorhees">GitHub</a>
+      <a href="mailto:d@dvoorhees.com">Email</a>
+    </nav>
+  </footer>
+</div>
+
+<script>
+/* Edit this block to change the page. Each document links to /docs/<id>.pdf unless you set href. */
+const PROJECT = {
+  name: "MarkdownBound",
+  tagline: "A native macOS Markdown notebook, documented from business case to closure readiness.",
+  summary: "MarkdownBound is a notebook application that works directly with existing folders of Markdown files. Danielle Voorhees managed the project as product owner and directed AI-assisted development through specifications and verification. Version 0.2.1 is installed locally on Apple silicon, and final acceptance remains open as of December 9, 2026."
+};
+const PHASES = [
+  {short:"Initiating", name:"Initiating", line:"The project defines its opportunity and objective, and confirms that the central editing requirement is technically feasible."},
+  {short:"Planning", name:"Planning", line:"The plan sequences development around dependencies and records the requirements, the backlog, the release checkpoints, the risks and the quality criteria."},
+  {short:"Executing", name:"Executing", line:"Development proceeds in increments, and each working version informs the next decision."},
+  {short:"Monitoring", name:"Monitoring and controlling", line:"Progress is measured by working functionality, test results and open issues, and corrective decisions follow from that evidence."},
+  {short:"Closing", name:"Closing", line:"The project assesses what it delivered and what still needs to be established before final acceptance."}
+];
+const DOCS = [
+  {id:"01-business-case", p:0, name:"Business Case", purpose:"Product opportunity, alternatives, investment rationale and expected benefits.", q:"Why build a notebook over existing folders, and what does the investment involve?"},
+  {id:"02-project-charter", p:0, name:"Project Charter", purpose:"Objectives, high-level scope, constraints, deliverables and decision authority.", q:"What was the project meant to achieve, and how did its scope grow?"},
+  {id:"03-technical-feasibility-assessment", p:0, name:"Technical Feasibility Assessment", purpose:"Editor evaluation, proof of concept, architecture decisions and technical constraints.", q:"Could an existing editor edit formatted Markdown without rewriting the source?"},
+  {id:"04-project-management-plan", p:1, name:"Project Management Plan", purpose:"Governance, delivery, scope, resources, risk, quality and PMBOK 8 crosswalk.", q:"What had to be established before each piece of work could begin?"},
+  {id:"05-requirements-and-traceability-matrix", p:1, name:"Requirements and Traceability Matrix", purpose:"Functional and nonfunctional requirements, implementation evidence and outstanding acceptance conditions.", q:"How does each requirement connect to its implementation and its remaining tests?"},
+  {id:"06-product-backlog", p:1, name:"Product Backlog", purpose:"Product epics, delivered functionality and remaining priorities.", q:"What has been delivered, and what still needs verification or a scope decision?"},
+  {id:"07-release-plan", p:1, name:"Release Plan", purpose:"Historical checkpoints, dependencies and proposed release gates.", q:"Which checkpoints came first, and what must happen before a public release?"},
+  {id:"08-risk-register", p:1, name:"Risk Register", purpose:"Technical and project risks, responses and residual exposure.", q:"What could damage the documents the application is meant to protect?"},
+  {id:"09-quality-management-plan", p:1, name:"Quality Management Plan", purpose:"Verification strategy, test evidence and acceptance criteria.", q:"How do we know that using the application leaves existing files intact?"},
+  {id:"10-agile-delivery", p:2, name:"Agile Delivery", purpose:"Incremental delivery history, adaptation and requirements traceability.", q:"How did the work progress through increments as the software became usable?"},
+  {id:"11-monitoring-and-controlling", p:3, name:"Monitoring and Controlling", purpose:"Project performance, change, decision and issue logs.", q:"Is it safe to move on to the next stage, and what does the evidence say?"},
+  {id:"12-project-closure-readiness-assessment", p:4, name:"Project Closure Readiness Assessment", purpose:"Delivery outcomes, transition arrangements, lessons learned and closure conditions.", q:"What has the project delivered, and what remains before it can close?"}
+];
+
+document.getElementById("title").textContent = PROJECT.name;
+document.getElementById("tagline").textContent = PROJECT.tagline;
+document.getElementById("summary").textContent = PROJECT.summary;
+
+const inPhase = i => DOCS.filter(d => d.p === i);
+
+document.getElementById("rail").innerHTML = PHASES.map((ph, i) => {
+  const ds = inPhase(i);
+  return `<div class="rp">
+    <div class="rl">${ph.short}</div>
+    <div class="rd">${ds.map(d => `<a href="#${d.id}">${d.name}</a>`).join("")}</div>
+  </div>`;
+}).join("");
+
+document.getElementById("phases").innerHTML = PHASES.map((ph, i) => `
+  <section class="phase" aria-labelledby="ph${i}">
+    <div class="pt">
+      <p class="pn" aria-hidden="true">${i + 1}</p>
+      <h2 id="ph${i}">${ph.name}</h2>
+      <p>${ph.line}</p>
+    </div>
+    <div>
+      ${inPhase(i).map(d => `
+      <details id="${d.id}">
+        <summary>
+          <span class="dn">${d.name}</span>
+          <span class="dp">${d.purpose}</span>
+          <span class="ic" aria-hidden="true"></span>
+        </summary>
+        <div class="db">
+          <p class="dq">${d.q}</p>
+          <a class="open document-button" href="${d.href || "/docs/" + d.id + ".pdf"}">Open the document</a>
+        </div>
+      </details>`).join("")}
+    </div>
+  </section>`).join("");
+
+function openFromHash(){
+  const el = document.getElementById(location.hash.slice(1));
+  if (el && el.tagName === "DETAILS") el.open = true;
+}
+window.addEventListener("hashchange", openFromHash);
+openFromHash();
+
+const bar = document.getElementById("bar"), rail = document.getElementById("rail");
+const secs = [...document.querySelectorAll(".phase")];
+document.getElementById("bs").innerHTML = PHASES.map((ph, i) => `<a href="#ph${i}" aria-label="Go to ${ph.name}"></a>`).join("");
+const dots = [...document.querySelectorAll("#bs a")];
+let ticking = false, last = -1;
+function update(){
+  ticking = false;
+  bar.classList.toggle("show", rail.getBoundingClientRect().bottom < 0);
+  let cur = 0;
+  secs.forEach((s, i) => { if (s.getBoundingClientRect().top <= 140) cur = i; });
+  if (cur !== last){
+    last = cur;
+    document.getElementById("bn").textContent = cur + 1;
+    document.getElementById("bp").textContent = PHASES[cur].short;
+    dots.forEach((d, i) => d.classList.toggle("on", i === cur));
+  }
+}
+window.addEventListener("scroll", () => { if (!ticking){ ticking = true; requestAnimationFrame(update); } }, {passive:true});
+window.addEventListener("resize", update);
+update();
+</script>
+</body>
+</html>
